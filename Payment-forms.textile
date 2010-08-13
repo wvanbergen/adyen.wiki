@@ -10,8 +10,18 @@ A form can simply be constructed using something like the following ERB-snippet:
 
 <pre><code>
   <% form_tag(Adyen::Form.url) do %>
-    <%= Adyen::Form.hidden_fields(:currency_code => 'EUR', :ship_before_date => Date.today, :session_validity => Time.now, :recurring => false, :merchant_account => 'myaccount', :skin_code => TEST_SKIN, :shared_secret => SHARED_SECRETS[TEST_SKIN] :payment_amount => 30 * 100)
-%>
+    <%=
+      Adyen::Form.hidden_fields(
+        :currency_code => 'EUR',
+        :ship_before_date => Date.today,
+        :session_validity => Time.now,
+        :recurring => false,
+        :merchant_account => 'myaccount',
+        :skin_code => TEST_SKIN,
+        :shared_secret => SHARED_SECRETS[TEST_SKIN],
+        :payment_amount => 30 * 100
+      )
+    %>
     <%= submit_tag('pay') %>
   <% end %>
 </code></pre>
