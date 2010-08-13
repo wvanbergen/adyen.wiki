@@ -43,6 +43,8 @@ h2. Contributing
 
 We gladly accept patches and additional specs for this project. Please honor the coding style of the project when writing patches:
  * Use soft tabs of two spaces, and no trailing whitespace.
- * Add documentation to your methods in "yardoc format":http://yardoc.org/docs/yard/file:GettingStarted.md 
+ * Add documentation to your methods in "yardoc format":http://yardoc.org/docs/yard/file:GettingStarted.md
+ * Make sure that all the current specs are still running.
+ * Write additional specs for your new functionality.
 
 We also like to receive documentation contributions in the project wiki. :-)
