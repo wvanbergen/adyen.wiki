@@ -21,8 +21,9 @@ Alternatively, install it as a Rails plugin (*deprecated*):
 h3. Dependencies
 
 * If you want to use the matchers to check your forms, libxml-ruby is required: @gem install libxml-ruby@
-* If you want to use the SOAP services, versiokn 0.4.7 of the "handsoap":http://github.com/troelskn/handsoap gem is required: <br />
-@gem install troelskn-handsoap -s http://gems.github.com -v '= 0.4.7'@
+* If you want to use the SOAP services, version >= 1.1.4 of the "handsoap":http://github.com/unwire/handsoap gem is required: <br />
+@gem install handsoap -s http://gemcutter.org -v '>= 1.1.4'@
+(*Note:* versions 0.2.3 and lower required handsoap version 0.4.3.)
 
 h2. Adyen test and live environments
 
