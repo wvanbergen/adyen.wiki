@@ -1,6 +1,6 @@
-To communicate with the Adyen SOAP services, the Adyen::SOAP module implements SOAP clients for these services. As of yet, only a client for the recurring payments service is implemented. The clients are implemented using the "handsoap":http://github.com/troelskn/handsoap library, so make sure that you have it installed correctly including its dependencies.
+To communicate with the Adyen SOAP services, the @Adyen::SOAP@ module implements SOAP clients for these services. As of yet, only a client for the recurring payments service is implemented. The clients are implemented using the "handsoap":http://github.com/troelskn/handsoap library, so make sure that you have it installed correctly including its dependencies.
 
-Note that the SOAP calls usually return a simple [accepted] response. When the call is actually processed, Adyen will send a notification to inform you about the result. Handling the side effects of your SOAP calls should therefore be done after the notification has been received, and not after a successful call to the SOAP service. See [[Adyen::Notification]] for more information about handling these notifications.
+Note that the SOAP calls usually return a simple [accepted] response. When the call is actually processed, Adyen will send a notification to inform you about the result. Handling the side effects of your SOAP calls should therefore be done after the notification has been received, and not after a successful call to the SOAP service. See [[Notifications]] for more information about handling these notifications.
 
 h2. Setup authentication
 
