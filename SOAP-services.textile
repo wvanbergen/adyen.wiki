@@ -23,7 +23,7 @@ The call requires the following arguments as a hash:
 
 * @:currency@: The currency code (EUR, GBP, USD, etc)
 * @:value@: The value of the payments in cents
-* @:merchent_account@: The merchant account under which to place this payment.
+* @:merchant_account@: The merchant account under which to place this payment.
 * @:recurring_reference@: The psp_reference of the RECURRING_CONTRACT notification that was sent after the initial payment.
 * @:reference@: The (merchant) reference for this payment.
 * @:shopper_email@: The email address of the shopper.
@@ -43,7 +43,7 @@ h3. Adyen::SOAP::RecurringService.deactivate
 
 Deactivates/terminates a recurring contract (mapped to the @deactivateRecurring@ call of the SOAP service). After this call, it is no longer possible to collect payments on this contract using the submit call. The arguments are similar to the @submit@ call:
 
-* @:merchent_account@: The merchant account under which to place this payment.
+* @:merchant_account@: The merchant account under which to place this payment.
 * @:recurring_reference@: The psp_reference of the RECURRING_CONTRACT notification that was sent after the initial payment.
 * @:reference@: The (merchant) reference for this payment.
 * @:shopper_reference@: The reference of the shopper. This should be the same as the reference that was used to create the recurring contract.
