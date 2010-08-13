@@ -21,6 +21,40 @@ end
 
 By default, the table is called @adyen_notifications@, but you can choose another name by providing the name of the table as argument to the @up@ and @down@ methods. 
 
-The ActiveRecord-based model @Adyen::Notification@ is used to interact with this table. Note that you must set the table name of this class to something different if you chose another table name using @Adyen::Notification.set_table_name('my_table_name')@.
+The ActiveRecord-based model @Adyen::Notification@ is used to interact with this table. Note that you must set the table name of this class to something different if you chose another table name before (e.g. @Adyen::Notification.set_table_name('my_table_name')@).
 
 h2. Receiving notifications via HTTP POST
+
+In the Adyen merchant environment, you can provide an URL to which the notifications should be posted. Make sure that you choose HTTP POST as method instead of SOAP. For security reasons, it's best to choose an https-based url and use authentication credentials as well.
+
+Adyen sends the notification details as POST parameters to your action. You can store all this information from the request into a record like this:
+
+<pre><code>
+class AdyenController < ActionController::Base
+  before_filter :authenticate
+
+  # POST https://example.com/adyen/notify
+  def notify
+    @notification = Adyen::Notification::HttpPost.log(request)
+    if @notification.successful_authorisation?
+      # A payment authorized successfully, so handle the payment
+    end
+  rescue ActiveRecord::RecordInvalid => e
+    # ignore this notification, because it is a duplicate
+  ensure
+    # Always return that we have accepted the notification
+    render :text => '[accepted]'
+  end
+
+  protected 
+
+  # Enable HTTP basic authentication
+  def authenticate
+    authenticate_with_http_basic do |username, password|
+      username == 'something_you_chose' && password == 'very$ecret'
+    end
+  end
+
+end
+
+</code></pre>
