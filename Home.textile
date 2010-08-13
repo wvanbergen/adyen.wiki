@@ -32,4 +32,4 @@ h2. About
 
 For more information about integrating Adyen, see "their manuals and examples":http://support.adyen.com/links/documentation
 
-This package is written by Michel Barbosa and Willem van Bergen for Floorplanner.com, and made public under the MIT license (see LICENSE). It comes without warranty of any kind, so use at your own risk.
+This package is written by Michel Barbosa and Willem van Bergen for Floorplanner.com, and made public under the MIT license (see LICENSE). It comes without warranty of any kind, so use at your own risk. 
