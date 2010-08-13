@@ -19,9 +19,9 @@ script/plugin install git://github.com/wvanbergen/adyen.git     # as plugin
 
 h3. Dependencies
 
-* If you want to use the matchers to check your forms, libxml-ruby is required: `gem install libxml-ruby`
+* If you want to use the matchers to check your forms, libxml-ruby is required: @gem install libxml-ruby@
 * If you want to use the SOAP services, "handsoap":http://github.com/troelskn/handsoap is required: <br />
-`gem install troelskn-handsoap --source http://gems.github.com`
+@gem install troelskn-handsoap --source http://gems.github.com@
 
 h2. About
 
