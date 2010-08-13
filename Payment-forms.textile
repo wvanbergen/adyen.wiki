@@ -35,9 +35,7 @@ A form can simply be constructed using something like the following ERB-snippet:
 * @:merchant_sig@ will be computed automatically using this secret, so it does not have to be set.
 * @:payment_amount@ should be in cents (e.g. $10.00 should be passed as "1000")
 
-See the Adyen integration manual for documentation about all available fields :
-
-https://support.adyen.com/index.php?_m=knowledgebase&_a=pdfexport&kbarticleid=2
+See the "Adyen integration manual":http://www.adyen.comhttps://support.adyen.com/index.php?_m=knowledgebase&_a=pdfexport&kbarticleid=2 for documentation about all available fields :
 
 For a visa test, you could use :
 card number : 4111111111111111
