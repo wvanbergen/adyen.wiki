@@ -43,7 +43,7 @@ class WelcomeBackController < ApplicationController
   end
 
   # Note that you have a different shared secret for every skin
-  SHARED_SECRETS = { 'my_skin_code' => 'our_little_$ecret', 'another_skin_code' => 'another_$ecret' }
+  SHARED_SECRETS = { 'my_skin' => 'our_little_$ecret', 'another_skin' => '$ecret_too' }
 
   def check_signature
     shared_secret = SHARED_SECRETS[params[:skinCode]]
