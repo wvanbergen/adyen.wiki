@@ -31,6 +31,27 @@ h3. Redirect back
 
 After the payment has been made, the visitor is redirected back to your site. Adyen adds some GET parameters about the payment that you can use. It will also send an @AUTHORIZED@ notification to your server with the payment details. Do *not* use the GET parameters to administer the payment in your system, but wait until the notification arrives (this usually occurs before the redirect happens anyway). To handle the notification in your application, see [[Notifications]] for more details.
 
+Adyen sends a signature as a parameter when it redirects back to your site. You can check it to make sure that the redirect really came from Adyen en not some kind of forger. 
+
+<pre><code>
+class WelcomeBackController < ApplicationController
+  before_filter :check_signature, :only => :landing_page
+
+  # Adyen redirects to http://example.com/welcome_back/landing_page
+  def landing_page
+    # ...
+  end
+
+  # Note that you have a different shared secret for every skin
+  SHARED_SECRETS = { 'my_skin_code' => 'our_little_$ecret', 'another_skin_code' => 'another_$ecret' }
+
+  def check_signature
+    shared_secret = SHARED_SECRETS[params[:skinCode]]
+    raise "You forger!" unless Adyen::Form.check_redirect_signature(shared_secret, params)
+  end
+end
+</code></pre>
+
 h2. Testing payment forms
 
 This library provides some functions that make it easier to implement test to check to correctness of the payment forms in your views. They can check the existence of a valid form on the page and can check if the values of the hidden fields are set correctly. They can be used with RSpec or Test::Unit.
