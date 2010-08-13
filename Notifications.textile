@@ -38,9 +38,16 @@ class AdyenController < ActionController::Base
     @notification = Adyen::Notification::HttpPost.log(request)
     if @notification.successful_authorisation?
       # A payment authorized successfully, so handle the payment
+
+      ...
+
+      # flag the notification so we know that it has been processed
+     @notification.update_attribute(:processed, true)
     end
+
   rescue ActiveRecord::RecordInvalid => e
-    # ignore this notification, because it is a duplicate
+    # Validation failed, because of the duplicate check.
+    # So ignore this notification, it is already stored and handled.
   ensure
     # Always return that we have accepted the notification
     render :text => '[accepted]'
@@ -58,3 +65,5 @@ class AdyenController < ActionController::Base
 end
 
 </code></pre>
+
+The @Adyen::Notification@ model uses validations to check whether the notification is a duplicate
