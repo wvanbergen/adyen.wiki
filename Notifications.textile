@@ -13,7 +13,7 @@ class CreateAdyenNotifications < ActiveRecord::Migration
     Adyen::Notification::Migration.up
   end
 
-  def self.up
+  def self.down
     Adyen::Notification::Migration.down
   end
 end
