@@ -65,7 +65,7 @@ class WelcomeBackController < ApplicationController
 
   def check_signature
     shared_secret = SHARED_SECRETS[params[:skinCode]]
-    raise "You forger!" unless Adyen::Form.redirect_signature_check(shared_secret, params)
+    raise "You forger!" unless Adyen::Form.redirect_signature_check(params, shared_secret)
   end
 end
 </code></pre>
