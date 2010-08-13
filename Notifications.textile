@@ -1,3 +1,26 @@
 Adyen sends notifications to your server to inform you about any activity on their side. Adyen is able to send these notifications as SOAP requests or as simple HTTP POST request. For now, this library only supports handling HTTP POST notifications, because handling SOAP requests would require setting up a SOAP server.
 
+It is advised to always store every (non-duplicate) notification  that you receive for accountability reasons. Because of this, the library provides an ActiveRecord based class to store them in the database.
+
+h2. Creating the notification table
+
+Create the notifications table with a migration like this:
+
+<pre><code>
+class CreateAdyenNotifications < ActiveRecord::Migration
+
+  def self.up
+    Adyen::Notification::Migration.up
+  end
+
+  def self.up
+    Adyen::Notification::Migration.down
+  end
+end
+</code></pre>
+
+By default, the table is called @adyen_notifications@, but you can choose another name by providing the name of the table as argument to the @up@ and @down@ methods. 
+
+The ActiveRecord-based model @Adyen::Notification@ is used to interact with this table. Note that you must set the table name of this class to something different if you chose another table name using @Adyen::Notification.set_table_name('my_table_name')@.
+
 h2. Receiving notifications via HTTP POST
