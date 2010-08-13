@@ -55,7 +55,10 @@ class AdyenController < ActionController::Base
     end
   end
 end
-
+</code>
+</pre>
+<pre>
+<code>
 # app/models/AdyenNotification.rb
 class AdyenNotification < ActiveRecord::Base
   belongs_to :user, :class_name => "User", :foreign_key => "merchant_reference"
@@ -85,9 +88,6 @@ class AdyenNotification < ActiveRecord::Base
     end
   end
 end
-
-
-
 </code></pre>
 
 The @Adyen::Notification@ model uses validations to check whether the notification is a duplicate. Duplicates can safely be ignored.
