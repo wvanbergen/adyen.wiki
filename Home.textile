@@ -23,6 +23,11 @@ h3. Dependencies
 * If you want to use the SOAP services, "handsoap":http://github.com/troelskn/handsoap is required: <br />
 @gem install troelskn-handsoap --source http://gems.github.com@
 
+h2. Environment
+
+Adyen offers a test and live environment. This plugin will use the live environment _only_ if the Rails application is
+running in production mode (i.e. @RAILS_ENV == 'production'@). You can explicitly set what environment to use if you want to override this behavior: @Adyen.environment = :live@ or @Adyen.environment = :test@.
+
 h2. About
 
 For more information about integrating Adyen, see "their manuals and examples":http://support.adyen.com/links/documentation
