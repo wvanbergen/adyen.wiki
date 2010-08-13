@@ -29,7 +29,7 @@ In the Adyen merchant environment, you can provide an URL to which the notificat
 
 Adyen sends the notification details as POST parameters to your action. For more information about what information is being sent, please refer to the Adyen integration manual. You can store all this information from the request into a record with @Adyen::Notification::HttpPost.log(request)@. You can access all fields using underscore notation instead of the camelcase notation Adyen uses, so @eventCode@ becomes <code>@notification.event_code</code>. After it has been stored, you can perform some action based on its contents. After the notification has been handled, you can set the @processed@ field to true.
 
-An example controller:
+An example controller implementation:
 
 <pre><code>
 class AdyenController < ActionController::Base
