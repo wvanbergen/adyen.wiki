@@ -1,0 +1,92 @@
+The @Adyen::Form@ module can be used to easily generate forms that redirect to the Adyen server on which the visitor can do the actual payment.
+
+h2. Skins and shared secrets
+
+Adyen using the notion of "skins" to determine what payment methods should be available and what the payment environment should look like. At least one skin is required, which can be created in the merchant area of Adyen. For every skin, a shared secret is generated that is required to sign payment forms. You will need to provide this secret as the :shared_secret field to the hidden_fields method (see below), its signature will then automatically be calculated and added to the form.
+
+h2. Building a payment form
+
+A form can simply be constructed using something like the following ERB-snippet:
+
+<pre><code>
+  <% form_tag(:url => Adyen::Form.url) do %>
+    <%= Adyen::Form.hidden_fields(:merchant_account => 'myaccount', ... ,
+           :skin_code => 'myperfectskin', :shared_secret => 'youllneverguess')
+    ...
+    <%= submit_tag('pay') %>
+  <% end %>
+</code></pre>
+
+@Adyen::Form.url@ returns the Adyen url to which the values should be posted. @Adyen::Form.hidden_fields@ will generate the hidden fields for the key/value pairs you provide to the function. The keys will be camelized automatically. Some notes:
+
+* @:recurring => true@ will be translated to @:recurringContract => ‘DEFAULT’@. Use this if you want to setup a recurring contract.
+* @:order_data@ should be encoded using gzip/base64. If you set @:order_data_raw instead@, it will be automatically encoded
+* @:shared_secret@ must be provided to calculate the merchant signature.
+* @:merchant_sig@ will be computed automatically using this secret, so it does not have to be set.
+* @:payment_amount@ should be in cents (e.g. $10.00 should be passed as "1000")
+
+See the Adyen integration manual for documentation about all available fields.
+
+h3. Redirect back
+
+After the payment has been made, the visitor is redirected back to your site. Adyen adds some GET parameters about the payment that you can use. It will also send an @AUTHORIZED@ notification to your server with the payment details. Do *not* use the GET parameters to administer the payment in your system, but wait until the notification arrives (this usually occurs before the redirect happens anyway). To handle the notification in your application, see [[Adyen::Notification]] for more details.
+
+h2. Testing payment forms
+
+This library provides some functions that make it easier to implement test to check to correctness of the payment forms in your views. They can check the existence of a valid form on the page and can check if the values of the hidden fields are set correctly. They can be used with RSpec or Test::Unit.
+
+*Note:* checking the forms is done with (complex) XPath queries, so make sure that you have libxml-ruby installed. 
+
+h3. Using RSpec matchers
+
+First, make sure that the matchers are available in your view specs.
+
+<pre><code>
+  Spec::Runner.configure do |config|
+    ...
+    config.include Adyen::Matchers, :type => :views
+    ...
+  end
+</code></pre>
+
+To check the response in a view spec, use the @have_adyen_payment_form@, @have_adyen_recurrent_payment_form@ and @have_adyen_single_payment_form@ matchers. By passing a hash, you can check the values of the hidden fields. By passing :anything as value, the matcher will simply check if the hidden field exists and ignore its value.
+
+Some example specs:
+
+<pre><code>
+  before(:each) do
+    render 'payments/new.html.erb'
+  end
+
+  it "should contain an Adyen payment form" do
+    # either single or recurring
+    response.should have_adyen_payment_form(:currency_code => 'EUR', :payment_amount => 1000)
+  end
+
+  it "should contain an Adyen recurrent payment form" do
+    response.should have_adyen_recurrent_payment_form
+  end
+
+  it "should contain an Adyen recurrent payment form" do
+    response.should have_adyen_single_payment_form(:merchant_reference => :anything)
+  end
+</code></pre>
+
+h3. Using Test::Unit assertions
+
+The check the response in controller tests or integration tests, first make sure that the assertion methods are available by including them in your test class.
+
+<pre><code>
+  class PaymentControllerTest < Test::Unit
+    include Adyen::Matchers
+    ...
+</code></pre>
+
+Use the assertion methods @assert_adyen_payment_form@, @assert_adyen_single_payment_form@ and @assert_adyen_recurring_payment_form@. They work similarly to the RSpec matcher methods described above. An example:
+
+<pre><code>
+  def test_payment_form
+    get new_payment_path
+    assert_adyen_payment_form(@response, :currency_code => 'EUR', :payment_amount => 1000)
+  end
+</code></pre>
