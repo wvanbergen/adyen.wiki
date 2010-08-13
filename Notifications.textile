@@ -92,4 +92,81 @@ class AdyenNotification < ActiveRecord::Base
 end
 </code></pre>
 
+To test that, you just have to test your model with cucumber :
+<pre><code>
+Feature: Notifications
+  In order to be more accurate
+  As an admin
+  I want to be able to refund or cancel some payment
+
+  Background:
+    And I have signed in with "email@person.com/password"
+
+  Scenario: Refund someone
+    Given The application receive a valid subscription request for user "email@person.com"
+    Then "email@person.com" should be a premium member
+    Given The application receive a valid cancel or refund request for user "email@person.com"
+    Then "email@person.com" should not be a premium member
+</code></pre>
+
+And in your adyen_steps.rb
+<code><pre>
+Given /^The application receive a valid subscription request for user "([^\"]*)"$/ do |email|
+  sub_notif = Factory.create :subscription_notification, :user => User.find_by_email(email)
+  sub_notif.handle!
+end
+
+Given /^The application receive a valid cancel or refund request for user "([^\"]*)"$/ do |email|
+  u = User.find_by_email(email)
+  corn = Factory.create :cancel_or_refund_notification, :original_notification => u.last_successful_operation, :user => u
+  corn.handle!
+end
+
+Then /^"([^\"]*)" should be a premium member$/ do |email|
+  User.find_by_email(email).premium_member?.should be(true)
+end
+
+Then /^"([^\"]*)" should not be a premium member$/ do |email|
+  User.find_by_email(email).premium_member?.should be(false)
+end
+</pre></code>
+
+And in your Factorygirl factories :
+<code><pre>
+Factory.define :user do |user|
+  user.first_name             "Kevin"
+end
+Factory.sequence :psp_reference do |n|
+  "psp#{n}"
+end
+
+Factory.define :adyen_notification do |notification|
+  notification.live                   false
+  notification.user                   {Factory{:user}}
+  notification.merchant_account_code  "mac"
+  notification.event_date             Time.now
+  notification.processed              false
+  notification.psp_reference          {Factory.next :psp_reference}
+  notification.currency               "EUR"
+end
+
+Factory.define :successful_adyen_notification, :parent => :adyen_notification do |notification|
+  notification.success                true
+end
+
+Factory.define :subscription_notification, :parent => :successful_adyen_notification do |notification|
+  notification.event_code             "AUTHORISATION"
+  notification.payment_method         "visa"
+  notification.operations             "CANCEL CAPTURE REFUND"
+  notification.reason                 "40735:1111:12/2012"
+  notification.value                  74.97
+  notification.processed              true
+end
+
+Factory.define :cancel_or_refund_notification, :parent => :successful_adyen_notification do |notification|
+  notification.event_code             "CANCEL_OR_REFUND"
+  notification.original_notification  {Factory{:subscription_notification}}
+end
+</pre></code>
+
 The @Adyen::Notification@ model uses validations to check whether the notification is a duplicate. Duplicates can safely be ignored.
