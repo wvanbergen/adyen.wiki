@@ -9,7 +9,7 @@ h2. Building a payment form
 A form can simply be constructed using something like the following ERB-snippet:
 
 <pre><code>
-  <% form_tag(:url => Adyen::Form.url) do %>
+  <% form_tag(Adyen::Form.url) do %>
     <%= Adyen::Form.hidden_fields(:merchant_account => 'myaccount', ... ,
            :skin_code => 'myperfectskin', :shared_secret => 'youllneverguess')
     ...
