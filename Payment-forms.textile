@@ -2,7 +2,7 @@ The @Adyen::Form@ module can be used to easily generate forms that redirect to t
 
 h2. Skins and shared secrets
 
-Adyen using the notion of "skins" to determine what payment methods should be available and what the payment environment should look like. At least one skin is required, which can be created in the merchant area of Adyen. For every skin, a shared secret is generated that is required to sign payment forms. You will need to provide this secret as the :shared_secret field to the hidden_fields method (see below), its signature will then automatically be calculated and added to the form.
+Adyen using the notion of "skins" to determine what payment methods should be available and what the payment environment should look like. At least one skin is required, which can be created in the merchant area of Adyen. For every skin, a shared secret is generated that is required to sign payment forms. You will need to provide this secret as the :shared_secret field to the @hidden_fields@ method (see below), its signature will then automatically be calculated and added to the form.
 
 h2. Building a payment form
 
@@ -29,7 +29,7 @@ See the Adyen integration manual for documentation about all available fields.
 
 h3. Redirect back
 
-After the payment has been made, the visitor is redirected back to your site. Adyen adds some GET parameters about the payment that you can use. It will also send an @AUTHORIZED@ notification to your server with the payment details. Do *not* use the GET parameters to administer the payment in your system, but wait until the notification arrives (this usually occurs before the redirect happens anyway). To handle the notification in your application, see [[Adyen::Notification]] for more details.
+After the payment has been made, the visitor is redirected back to your site. Adyen adds some GET parameters about the payment that you can use. It will also send an @AUTHORIZED@ notification to your server with the payment details. Do *not* use the GET parameters to administer the payment in your system, but wait until the notification arrives (this usually occurs before the redirect happens anyway). To handle the notification in your application, see [[Notifications]] for more details.
 
 h2. Testing payment forms
 
