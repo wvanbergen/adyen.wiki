@@ -10,18 +10,17 @@ This library aims to ease the implementation of all these modes into your applic
 
 h2. Installation
 
-This plugin can either be installed as gem or Rails plugin:
+Add the following line to your @environment.rb@ and run @rake gems:install@ to make the Adyen functionality available in your Rails project:
+<pre><code>config.gem 'adyen', :source => 'http://gemcutter.org'</code></pre>
 
-<pre>
-gem install wvanbergen-adyen --source http://gems.github.com    # as gem
-script/plugin install git://github.com/wvanbergen/adyen.git     # as plugin
-</pre>
+Alternatively, install it as a Rails plugin (*deprecated*):
+<pre>script/plugin install git://github.com/wvanbergen/adyen.git</pre>
 
 h3. Dependencies
 
 * If you want to use the matchers to check your forms, libxml-ruby is required: @gem install libxml-ruby@
-* If you want to use the SOAP services, "handsoap":http://github.com/troelskn/handsoap is required: <br />
-@gem install troelskn-handsoap --source http://gems.github.com@
+* If you want to use the SOAP services, versiokn 0.4.7 of the "handsoap":http://github.com/troelskn/handsoap gem is required: <br />
+@gem install troelskn-handsoap -s http://gems.github.com -v '= 0.4.7'@
 
 h2. Adyen test and live environments
 
