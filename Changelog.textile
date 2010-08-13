@@ -1,0 +1,39 @@
+The following changes have been made to the Adyen gem since version 0.2.0:
+
+h3. Master
+
+* Implemented the @authorise@ call for the payment SOAP service as @Adyen::SOAP::PaymentService.authorise@
+* Implemented the @disable@ call for the recurring payment SOAP service as @Adyen::SOAP::RecurringService.disable@
+
+h3. Version 0.3.0
+
+* Switched to Yard for code documentation
+* Authentication now compatible with the latest *handsoap* version 1.1.4. Please update handsoap to this version.
+* Implemented the @listRecurringDetails@ call for the recurring payment SOAP service as @Adyen::SOAP::RecurringService.list@
+
+h3. Version  0.2.3
+
+* Implemented @Adyen.load_config@ to load configuration values from a Hash or YAML file.
+
+h3. Version 0.2.2
+
+* Fixed Curb HTTP backend to handle "101 Continue" responses correctly
+
+h3. Version 0.2.1
+
+* Added @Adyen::Form.default_arguments@ to store arguments that should be used in every payment form or redirect.
+
+h3. Version 0.2.0
+
+* Switched to gemcutter.org for gem releases.
+* Added support for automatically handling skins and their shared secrets by registering them using @Adyen::Form.register_skin@
+
+h2. Contributing
+
+We gladly accept patches and additional specs for this project.
+
+Please honor the coding style of the project when writing patches:
+ * Use soft tabs of two spaces, and no trailing whitespace.
+ * Add documentation to your methods in "yardoc format":http://yardoc.org/docs/yard/file:GettingStarted.md 
+
+We also like documentation contributions in the project wiki.
