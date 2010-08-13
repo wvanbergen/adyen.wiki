@@ -27,7 +27,7 @@ h2. Receiving notifications via HTTP POST
 
 In the Adyen merchant environment, you can provide an URL to which the notifications should be posted. Make sure that you choose HTTP POST as method instead of SOAP. For security reasons, it's best to choose an https-based url and use authentication credentials as well.
 
-Adyen sends the notification details as POST parameters to your action. For more information about what information is being sent, please refer to the Adyen integration manual. You can store all this information from the request into a record with @Adyen::Notification::HttpPost.log(request)@. You can access all fields using underscore notation instead of the camelcase notation Adyen uses, so @eventCode@ becomes <code>@notification.event_code</code>. After it has been stored, you can perform some action based on its contents.
+Adyen sends the notification details as POST parameters to your action. For more information about what information is being sent, please refer to the Adyen integration manual. You can store all this information from the request into a record with @Adyen::Notification::HttpPost.log(request)@. You can access all fields using underscore notation instead of the camelcase notation Adyen uses, so @eventCode@ becomes <code>@notification.event_code</code>. After it has been stored, you can perform some action based on its contents. After the notification has been handled, you can set the @processed@ field to true.
 
 An example controller:
 
@@ -42,12 +42,14 @@ class AdyenController < ActionController::Base
       case @notification.event_code
       when 'AUTHORIZATION'
         # A payment authorized successfully, so handle the payment
-        ...
-
+        # ...
         # flag the notification so we know that it has been processed
        @notification.update_attribute(:processed, true)
+
       when 'RECURRING_CONTRACT'
         # Handle a new recurring contract
+        # ...
+        @notification.update_attribute(:processed, true)
       end
     end
 
