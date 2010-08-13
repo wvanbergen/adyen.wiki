@@ -37,8 +37,7 @@ A form can simply be constructed using something like the following ERB-snippet:
 
 See the "Adyen integration manual":https://support.adyen.com/index.php?_m=downloads&_a=viewdownload&downloaditemid=1&nav=0,3 for documentation about all available fields.
 
-To test in your environment, you'll need some card numbers. Hopefully, adyen give us some:
-https://support.adyen.com/index.php?_m=knowledgebase&_a=pdfexport&kbarticleid=2
+To test in your environment, you'll need some card numbers. Hopefully, adyen give us "some":https://support.adyen.com/index.php?_m=knowledgebase&_a=pdfexport&kbarticleid=2" :
 
 
 h3. Redirect back
