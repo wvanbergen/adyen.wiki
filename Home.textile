@@ -2,9 +2,9 @@ This library aims at making it easier to implement "Adyen":http://www.adyen.com 
 
 Adyen integration relies on three modes of communication between Adyen, your server and your client/customer: 
 
-* Client-to-Adyen communication using forms and redirects. See [[Adyen::Form]]
-* Adyen-to-server communications using notifications. See [[Adyen::Notification]]
-* Server-to-Adyen communication using SOAP services. See [[Adyen::SOAP]]
+* Client-to-Adyen communication using forms and redirects. See [[Payment forms]]
+* Adyen-to-server communications using notifications. See [[Notifications]]
+* Server-to-Adyen communication using SOAP services. See [[SOAP services]]
 
 This library aims to ease the implementation of all these modes into your application. Moreover, it provides matchers, assertions and mocks to make it easier to implement an automated test suite to assert the integration is working correctly.
 
