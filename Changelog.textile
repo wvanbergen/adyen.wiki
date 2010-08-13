@@ -5,11 +5,15 @@ h3. Master
 * Implemented the @authorise@ call for the payment SOAP service as @Adyen::SOAP::PaymentService.authorise@
 * Implemented the @disable@ call for the recurring payment SOAP service as @Adyen::SOAP::RecurringService.disable@
 
+Thanks again to "sborsje":http://github.com/rborsje for implementing the SOAP calls.
+
 h3. Version 0.3.0
 
 * Switched to Yard for code documentation, which is served on "rdoc.info":http://rdoc.info/projects/wvanbergen/adyen
 * Authentication now compatible with the latest *handsoap* version 1.1.4. Please update handsoap to this version.
 * Implemented the @listRecurringDetails@ call for the recurring payment SOAP service as @Adyen::SOAP::RecurringService.list@
+
+Thanks to "sborsje":http://github.com/rborsje for fixing handsoap authentication and implementing the SOAP call.
 
 h3. Version  0.2.3
 
