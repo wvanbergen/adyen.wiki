@@ -16,9 +16,10 @@ A form can simply be constructed using something like the following ERB-snippet:
         :ship_before_date => Date.today,
         :session_validity => Time.now,
         :recurring => false,
+        :merchant_reference => 'my merchant reference'
         :merchant_account => 'myaccount',
-        :skin_code => TEST_SKIN,
-        :shared_secret => SHARED_SECRETS[TEST_SKIN],
+        :skin_code => TEST_SKIN, # TEST_SKIN = 'RnflMtlD'
+        :shared_secret => SHARED_SECRETS[TEST_SKIN], #HMAC Key for test/production (be careful, it takes time to propagate this key)
         :payment_amount => 30 * 100
       )
     %>
