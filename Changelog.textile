@@ -1,5 +1,12 @@
 The following changes have been made to the Adyen gem since version 0.2.0:
 
+h3. Version 0.3.2
+
+* Fixed Rails 3 ActiveRecord deprecation notice.
+* Implemented the @cancelOrRefund@ call for the payment SOAP service as @Adyen::SOAP::PaymentService.cancel_or_refund@
+
+Thanks to "tibastral":http://github.com/tibastral  for implementing this SOAP call.
+
 h3. Version 0.3.1
 
 * Implemented the @authorise@ call for the payment SOAP service as @Adyen::SOAP::PaymentService.authorise@
