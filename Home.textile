@@ -8,6 +8,8 @@ Adyen integration relies on three modes of communication between Adyen, your ser
 
 This library aims to ease the implementation of all these modes into your application. Moreover, it provides matchers, assertions and mocks to make it easier to implement an automated test suite to assert the integration is working correctly.
 
+"Complete RDod documentation":http://rdoc.info/projects/wvanbergen/adyen is available with extensive information on all methods.
+
 h2. Installation
 
 Add the following line to your @environment.rb@ and run @rake gems:install@ to make the Adyen functionality available in your Rails project:
