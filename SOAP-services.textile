@@ -1,0 +1,58 @@
+To communicate with the Adyen SOAP services, the Adyen::SOAP module implements SOAP clients for these services. As of yet, only a client for the recurring payments service is implemented. The clients are implemented using the "handsoap":http://github.com/troelskn/handsoap library, so make sure that you have it installed correctly including its dependencies.
+
+Note that the SOAP calls usually return a simple [accepted] response. When the call is actually processed, Adyen will send a notification to inform you about the result. Handling the side effects of your SOAP calls should therefore be done after the notification has been received, and not after a successful call to the SOAP service. See [[Adyen::Notification]] for more information about handling these notifications.
+
+h2. Setup authentication
+
+Adyen requires basic authentication in order to access the SOAP services. The credentials can be managed in the merchant environment. Provide the credentials as follows:
+
+<pre><code>
+    Adyen::SOAP.username = "ws@Company.MyCompanyAccount"
+    Adyen::SOAP.password = "very$secret"
+</code></pre>
+
+h2. Recurring payments service
+
+The recurring payments service offers two calls, submitting recurring payments and deactivating a recurring payments contract. Before
+
+h3. Adyen::SOAP::RecurringService.submit
+
+The @submit@ method (mapped to the @submitRecurring@ call of the SOAP service) can be used to collect a payment in a recurring contract. This call requires that the shopper has a recurring contract set up correctly: you will need to have the @RECURRING_CONTRACT@ notification and the @shopper_reference@ that you used for the initial payment.
+
+The call requires the following arguments as a hash:
+
+* @:currency@: The currency code (EUR, GBP, USD, etc)
+* @:value@: The value of the payments in cents
+* @:merchent_account@: The merchant account under which to place this payment.
+* @:recurring_reference@: The psp_reference of the RECURRING_CONTRACT notification that was sent after the initial payment.
+* @:reference@: The (merchant) reference for this payment.
+* @:shopper_email@: The email address of the shopper.
+* @:shopper_reference@: The reference of the shopper. This should be the same as the reference that was used to create the recurring contract.
+
+An example:
+
+<pre><code>
+Adyen::SOAP::RecurringService.submit(
+    :merchant_account => 'MyAccount',
+    :shopper_reference => user.id, :shopper_email => user.email,
+    :recurring_reference => user.contract_notification.psp_reference, 
+    :reference => invoice.id, :currency => invoice.currency, :value => invoice.amount)
+</code></pre>
+
+h3. Adyen::SOAP::RecurringService.deactivate
+
+Deactivates/terminates a recurring contract (mapped to the @deactivateRecurring@ call of the SOAP service). After this call, it is no longer possible to collect payments on this contract using the submit call. The arguments are similar to the @submit@ call:
+
+* @:merchent_account@: The merchant account under which to place this payment.
+* @:recurring_reference@: The psp_reference of the RECURRING_CONTRACT notification that was sent after the initial payment.
+* @:reference@: The (merchant) reference for this payment.
+* @:shopper_reference@: The reference of the shopper. This should be the same as the reference that was used to create the recurring contract.
+
+An example:
+
+<pre><code>
+Adyen::SOAP::RecurringService.deactivate(
+    :shopper_reference => user.id, :merchant_account => 'MyAccount',
+    :recurring_reference => user.contract_notification.psp_reference,
+    :reference => user.membership.id)
+</code></pre>
