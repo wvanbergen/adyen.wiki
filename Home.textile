@@ -12,8 +12,10 @@ This library aims to ease the implementation of all these modes into your applic
 
 h2. Installation
 
-Add the following line to your @environment.rb@ and run @rake gems:install@ to make the Adyen functionality available in your Rails project:
-<pre><code>config.gem 'adyen', :source => 'http://gemcutter.org'</code></pre>
+<strong>Using bundler:</strong> Add <code>adyen</code> to your Gemfile and run <code>bundle install</code>.
+
+<strong>Rails 2</strong>Add the following line to your @environment.rb@ and run @rake gems:install@ to make the Adyen functionality available in your Rails project:
+<pre><code>config.gem 'adyen'</code></pre>
 
 Alternatively, install it as a Rails plugin (*deprecated*):
 <pre>script/plugin install git://github.com/wvanbergen/adyen.git</pre>
