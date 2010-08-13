@@ -1,1 +1,30 @@
-Welcome to the adyen wiki!
+This library aims at making it easier to implement "Adyen":http://www.adyen.com Payment services in your Ruby on Rails application.
+
+Adyen integration relies on three modes of communication between Adyen, your server and your client/customer: 
+
+* Client-to-Adyen communication using forms and redirects. See [[Adyen::Form]]
+* Adyen-to-server communications using notifications. See [[Adyen::Notification]]
+* Server-to-Adyen communication using SOAP services. See [[Adyen::SOAP]]
+
+This library aims to ease the implementation of all these modes into your application. Moreover, it provides matchers, assertions and mocks to make it easier to implement an automated test suite to assert the integration is working correctly.
+
+h2. Installation
+
+This plugin can either be installed as gem or Rails plugin:
+
+<pre>
+gem install wvanbergen-adyen --source http://gems.github.com    # as gem
+script/plugin install git://github.com/wvanbergen/adyen.git     # as plugin
+</pre>
+
+h3. Dependencies
+
+* If you want to use the matchers to check your forms, libxml-ruby is required: `gem install libxml-ruby`
+* If you want to use the SOAP services, "handsoap":http://github.com/troelskn/handsoap is required: <br />
+`gem install troelskn-handsoap --source http://gems.github.com`
+
+h2. About
+
+For more information about integrating Adyen, see "their manuals and examples":http://support.adyen.com/links/documentation
+
+This package is written by Michel Barbosa and Willem van Bergen for Floorplanner.com, and made public under the MIT license (see LICENSE). It comes without warranty of any kind, so use at your own risk.
