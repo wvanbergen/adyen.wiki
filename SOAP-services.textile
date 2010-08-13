@@ -6,8 +6,7 @@ h2. Dependencies
 
 The Adyen gem uses the Handsoap gem to communicate with Adyen's servers. You'll need at least version 1.1.4 of the Handsoap gem. To let your application depend on this gem,. add the following line to your Rails @environment.rb@ file:
 
-<pre><code>
-    config.gem 'handsoap', :version => '>= 1.1.4', :source => 'http://gemcutter.org'
+<pre><code>config.gem 'handsoap', :version => '>= 1.1.4', :source => 'http://gemcutter.org'
 </code></pre>
 
 (*Note:* versions 0.2.3 and lower required handsoap version 0.4.3.)
@@ -16,9 +15,8 @@ h2. Setup authentication
 
 Adyen requires basic authentication in order to access the SOAP services. The credentials can be managed in the merchant environment. Provide the credentials as follows:
 
-<pre><code>
-    Adyen::SOAP.username = "ws@Company.MyCompanyAccount"
-    Adyen::SOAP.password = "very$ecret"
+<pre><code>Adyen::SOAP.username = "ws@Company.MyCompanyAccount"
+Adyen::SOAP.password = "very$ecret"
 </code></pre>
 
 h2. Recurring payments service
@@ -41,8 +39,7 @@ The call requires the following arguments as a hash:
 
 An example:
 
-<pre><code>
-Adyen::SOAP::RecurringService.submit(
+<pre><code>Adyen::SOAP::RecurringService.submit(
     :merchant_account => 'MyAccount',
     :shopper_reference => user.id, :shopper_email => user.email,
     :recurring_reference => user.contract_notification.psp_reference, 
@@ -60,8 +57,7 @@ Deactivates/terminates a recurring contract (mapped to the @deactivateRecurring@
 
 An example:
 
-<pre><code>
-Adyen::SOAP::RecurringService.deactivate(
+<pre><code>Adyen::SOAP::RecurringService.deactivate(
     :shopper_reference => user.id, :merchant_account => 'MyAccount',
     :recurring_reference => user.contract_notification.psp_reference,
     :reference => user.membership.id)
