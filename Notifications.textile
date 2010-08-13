@@ -40,7 +40,7 @@ class AdyenController < ActionController::Base
     @notification = Adyen::Notification::HttpPost.log(request)
     if @notification.success?
       case @notification.event_code
-      when 'AUTHORIZATION'
+      when 'AUTHORISATION'
         # A payment authorized successfully, so handle the payment
         # ...
         # flag the notification so we know that it has been processed
