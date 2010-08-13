@@ -93,7 +93,8 @@ end
 </code></pre>
 
 To test that, you just have to test your model with cucumber :
-<pre><code>
+<pre>
+<code>
 Feature: Notifications
   In order to be more accurate
   As an admin
@@ -107,10 +108,12 @@ Feature: Notifications
     Then "email@person.com" should be a premium member
     Given The application receive a valid cancel or refund request for user "email@person.com"
     Then "email@person.com" should not be a premium member
-</code></pre>
+</code>
+</pre>
 
 And in your adyen_steps.rb
-<code><pre>
+<pre>
+<code>
 Given /^The application receive a valid subscription request for user "([^\"]*)"$/ do |email|
   sub_notif = Factory.create :subscription_notification, :user => User.find_by_email(email)
   sub_notif.handle!
@@ -129,10 +132,12 @@ end
 Then /^"([^\"]*)" should not be a premium member$/ do |email|
   User.find_by_email(email).premium_member?.should be(false)
 end
-</pre></code>
+</code>
+</pre>
 
 And in your Factorygirl factories :
-<code><pre>
+<pre>
+<code>
 Factory.define :user do |user|
   user.first_name             "Kevin"
 end
@@ -167,6 +172,7 @@ Factory.define :cancel_or_refund_notification, :parent => :successful_adyen_noti
   notification.event_code             "CANCEL_OR_REFUND"
   notification.original_notification  {Factory{:subscription_notification}}
 end
-</pre></code>
+</code>
+</pre>
 
 The @Adyen::Notification@ model uses validations to check whether the notification is a duplicate. Duplicates can safely be ignored.
