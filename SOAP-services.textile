@@ -2,13 +2,23 @@ To communicate with the Adyen SOAP services, the @Adyen::SOAP@ module implements
 
 Note that the SOAP calls usually return a simple [accepted] response. When the call is actually processed, Adyen will send a notification to inform you about the result. Handling the side effects of your SOAP calls should therefore be done after the notification has been received, and not after a successful call to the SOAP service. See [[Notifications]] for more information about handling these notifications.
 
+h2. Dependencies
+
+The Adyen gem uses the Handsoap gem to communicate with Adyen's servers. You'll need at least version 1.1.4 of the Handsoap gem. To let your application depend on this gem,. add the following line to your Rails @environment.rb@ file:
+
+<pre><code>
+    config.gem 'handsoap', :version => '>= 1.1.4', :source => 'http://gemcutter.org'
+</code></pre>
+
+(*Note:* versions 0.2.3 and lower required handsoap version 0.4.3.)
+
 h2. Setup authentication
 
 Adyen requires basic authentication in order to access the SOAP services. The credentials can be managed in the merchant environment. Provide the credentials as follows:
 
 <pre><code>
     Adyen::SOAP.username = "ws@Company.MyCompanyAccount"
-    Adyen::SOAP.password = "very$secret"
+    Adyen::SOAP.password = "very$ecret"
 </code></pre>
 
 h2. Recurring payments service
