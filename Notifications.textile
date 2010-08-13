@@ -57,9 +57,11 @@ class AdyenController < ActionController::Base
 end
 </code>
 </pre>
+
+And the corresponding AdyenNotification model : (you can retrieve the original notification in all the notifications associated to a 'AUTHORIZATION' notification)
+
 <pre>
-<code>
-# app/models/AdyenNotification.rb
+<code># app/models/AdyenNotification.rb
 class AdyenNotification < ActiveRecord::Base
   belongs_to :user, :class_name => "User", :foreign_key => "merchant_reference"
   belongs_to :original_notification, :class_name => "AdyenNotification", :foreign_key => "original_reference", :primary_key => "psp_reference"
