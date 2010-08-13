@@ -39,6 +39,11 @@ See the "Adyen integration manual":https://support.adyen.com/index.php?_m=downlo
 
 To test in your environment, you'll need some card numbers. Hopefully, adyen give us "some":https://support.adyen.com/index.php?_m=knowledgebase&_a=pdfexport&kbarticleid=2 :
 
+For a visa test, you could use :
+card number : 4111111111111111
+account holder : .*
+expiration date: 12 / 2012
+cvc: 737
 
 h3. Redirect back
 
