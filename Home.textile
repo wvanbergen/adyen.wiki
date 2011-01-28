@@ -34,34 +34,20 @@ running in production mode (i.e. @RAILS_ENV == 'production'@). You can explicitl
 
 h2. Configuration
 
-The plugin can load configuration variables from a hash using the @Adyen.load_config@ method. This can be used to load the configuration from a YAML file:
+You can set configuration values using the @Adyen.configuration@ object, e.g.:
+In Rails 3, you can set configuration in your application's environment files, e.g.:
 
 <pre>
-development:
-  environment: test
-  Form:
-    skins:
-      some_skin:
-        skin_code: dsKj78aD
-        shared_secret: asfHy^78sF
-      another_skin:
-        skin_code: dsdJj87S
-        shared_secret: jKld75^78sF
-  SOAP:
-    username: ws@Company.MyCompany
-    password: notso$ecret
-
-production:
-  environment: live
-  Form:
-    etc ...
+    Adyen.configuration.environment = 'live'
+    Adyen.configuration.api_username = 'me@myCompany.com'
+    Adyen.configuration.api_password = '43s2df%y*|'
 </pre>
 
-This can be loaded during the initialization of your application:
+In Rails 3, you can alternatively use your application's environment to configure Adyen differently for your development, test and production setup. E.g., @config/environments/development.rb@:
 
 <pre>
-configuration = YAML.load(File.read('adyen.yml'))
-Adyen.load_config(configuration[Rails.env])
+    ...
+    config.adyen.environment = 'test'
 </pre>
 
 h2. About
