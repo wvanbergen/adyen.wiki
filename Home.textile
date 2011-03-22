@@ -43,6 +43,12 @@ In Rails 3, you can set configuration in your application's environment files, e
     Adyen.configuration.api_password = '43s2df%y*|'
 </pre>
 
+You can also configure the Payment Flow Selection (optional, default value is @:select@)
+
+<pre>
+    Adyen.configuration.payment_flow = :pay
+</pre>
+
 In Rails 3, you can alternatively use your application's environment to configure Adyen differently for your development, test and production setup. E.g., @config/environments/development.rb@:
 
 <pre>
