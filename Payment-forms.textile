@@ -70,6 +70,13 @@ class WelcomeBackController < ApplicationController
 end
 </code></pre>
 
+h2. Building a payment redirect
+
+If you do not want to use a form, you can also use a redirect. Supply the same params as in the form example.
+<pre><code>
+redirect_to Adyen::Form.redirect_url(:param_name => value, ... )
+</code></pre>
+
 h2. Testing payment forms
 
 This library provides some functions that make it easier to implement test to check to correctness of the payment forms in your views. They can check the existence of a valid form on the page and can check if the values of the hidden fields are set correctly. They can be used with RSpec or Test::Unit.
