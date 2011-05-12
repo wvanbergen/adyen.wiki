@@ -15,9 +15,7 @@ h2. Installation
 * <strong>Rails 3 / Bundler:</strong> Add <code>adyen</code> to your Gemfile and run <code>bundle install</code>.
 * <strong>Rails 2:</strong> Add <code>config.gem 'adyen'</code> to your @environment.rb@ and run @rake gems:install@.
 
-h3. Dependencies
-
-This library has no dependencies. Having said that:
+This library has *no dependencies*. Having said that:
 
 * This gem will automatically use Nokogiri instead of REXML to speed up XML processing if it is available in your environment.
 * It comes with generators for Rails 3 to easily set up an integration. 
