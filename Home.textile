@@ -12,10 +12,8 @@ This library aims to ease the implementation of all these modes into your applic
 
 h2. Installation
 
-<strong>Using bundler:</strong> Add <code>adyen</code> to your Gemfile and run <code>bundle install</code>.
-
-<strong>Rails 2:</strong> Add the following line to your @environment.rb@ and run @rake gems:install@ to make the Adyen functionality available in your Rails project:
-<pre><code>config.gem 'adyen'</code></pre>
+* <strong>Rails 3 / Bundler:</strong> Add <code>adyen</code> to your Gemfile and run <code>bundle install</code>.
+* <strong>Rails 2:</strong> Add <code>config.gem 'adyen'</code> to your @environment.rb@ and run @rake gems:install@.
 
 h3. Dependencies
 
