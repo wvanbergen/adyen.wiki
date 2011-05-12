@@ -21,8 +21,8 @@ h3. Dependencies
 
 This library has no dependencies. Having said that:
 
-- This gem will automatically use Nokogiri instead of REXML to speed up XML processing if it is available in your environment.
-- It comes with generators for Rails 3 to easily set up an integration. 
+* This gem will automatically use Nokogiri instead of REXML to speed up XML processing if it is available in your environment.
+* It comes with generators for Rails 3 to easily set up an integration. 
 
 h2. Adyen test and live environments
 
