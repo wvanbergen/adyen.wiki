@@ -1,5 +1,25 @@
 The following changes have been made to the Adyen gem since version 0.2.0:
 
+h3. Version 1.2.0
+
+* Implemented the <code>RecurringService#store_token</code> API call to store credit cards for recurring billing.
+* Other fixes in recurring API dure to changes in Adyen backend.
+* Added some new parameters to the signature string calculations. 
+* Add support for storing the HTTP basic authentication credentials Adyen uses for notifications in the configuration object. Note that this gem will currently never use these, but you can refer to them when building your integration, and store your configuration in one location.
+
+h3. Version 1.1.0
+
+* Add support for different payment flows in the form-based mode.
+* Fixed some encoding issues.
+
+h3. Version 1.0.0
+
+* Complete rewrite of the SOAP client.
+* Rails 3 integration for configuration and generators.
+* Removed all dependencies; Nokogiri and Rails 3 are optional.
+* Configuration variables are now integrated in <code>Adyen.configuration</code>.
+* Better documentation and improved testsuite.
+
 h3. Version 0.3.2
 
 * Fixed Rails 3 ActiveRecord deprecation notice.
