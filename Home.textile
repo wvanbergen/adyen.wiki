@@ -12,7 +12,7 @@ This library aims to ease the implementation of all these modes into your applic
 
 h2. Installation
 
-* <strong>Rails 3 / Bundler:</strong> Add <code>adyen</code> to your Gemfile and run <code>bundle install</code>.
+* <strong>Rails 3 / Bundler:</strong> Add <code>gem 'adyen'</code> to your Gemfile and run <code>bundle install</code>.
 * <strong>Rails 2:</strong> Add <code>config.gem 'adyen'</code> to your @environment.rb@ and run @rake gems:install@.
 
 This library has *no dependencies*. Having said that:
