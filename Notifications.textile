@@ -50,7 +50,7 @@ class AdyenController < ActionController::Base
 
   # Enable HTTP basic authentication
   def authenticate
-    authenticate_with_http_basic do |username, password|
+    authenticate_or_request_with_http_basic do |username, password|
       username == 'something_you_chose' && password == 'very$ecret'
     end
   end
