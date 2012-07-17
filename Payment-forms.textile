@@ -2,7 +2,7 @@ The @Adyen::Form@ module can be used to easily generate forms that redirect to t
 
 h2. Skins and shared secrets
 
-Adyen using the notion of "skins" to determine what payment methods should be available and what the payment environment should look like. At least one skin is required, which can be created in the merchant area of Adyen. For every skin, a shared secret is generated that is required to sign payment forms. You will need to provide this secret as the :shared_secret field to the @hidden_fields@ method (see below), its signature will then automatically be calculated and added to the form.
+Adyen uses the notion of "skins" to determine what payment methods should be available and what the payment environment should look like. At least one skin is required, which can be created in the merchant area of Adyen. For every skin, a shared secret is generated that is required to sign payment forms. You will need to provide this secret as the :shared_secret field to the @hidden_fields@ method (see below), its signature will then automatically be calculated and added to the form.
 
 h2. Building a payment form
 
