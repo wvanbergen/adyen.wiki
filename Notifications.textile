@@ -1,4 +1,4 @@
-Adyen sends notifications to your server to inform you about any activity on their side. Adyen is able to send these notifications as SOAP requests or as simple HTTP POST request. For now, this library only supports handling HTTP POST notifications, because handling SOAP requests would require setting up a SOAP server.
+Adyen sends notifications to your server to inform you about any activity on their side. Adyen is able to send these notifications as SOAP requests or as simple HTTP POST requests. For now, this library only supports handling HTTP POST notifications, because handling SOAP requests would require setting up a SOAP server.
 
 It is advised to always store every (non-duplicate) notification  that you receive for accountability reasons. Because of this, the library provides an ActiveRecord based class to store them in the database.
 
