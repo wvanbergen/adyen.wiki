@@ -49,7 +49,7 @@ h3. Redirect back
 
 After the payment has been made, the visitor is redirected back to your site. Adyen adds some GET parameters about the payment that you can use. It will also send an @AUTHORIZED@ notification to your server with the payment details. Do *not* use the GET parameters to administer the payment in your system, but wait until the notification arrives (this usually occurs before the redirect happens anyway). To handle the notification in your application, see [[Notifications]] for more details.
 
-Adyen sends a signature as a parameter when it redirects back to your site. You can check it to make sure that the redirect really came from Adyen en not some kind of forger. 
+Adyen sends a signature as a parameter when it redirects back to your site. You can check it to make sure that the redirect really came from Adyen and not some kind of forger. 
 
 <pre><code>
 class WelcomeBackController < ApplicationController
