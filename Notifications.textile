@@ -2,26 +2,12 @@ Adyen sends notifications to your server to inform you about any activity on the
 
 It is advised to always store every (non-duplicate) notification  that you receive for accountability reasons. Because of this, the library provides an ActiveRecord based class to store them in the database.
 
-h2. Creating the notification table
+h2. Creating the notification model
 
-Create the notifications table with a migration like this:
+Generate the notification model and its migration with:
 
-<pre><code>
-class CreateAdyenNotifications < ActiveRecord::Migration
-
-  def self.up
-    Adyen::Notification::Migration.up
-  end
-
-  def self.down
-    Adyen::Notification::Migration.down
-  end
-end
-</code></pre>
-
-By default, the table is called @adyen_notifications@, but you can choose another name by providing the name of the table as argument to the @up@ and @down@ methods. 
-
-The ActiveRecord-based model @Adyen::Notification@ is used to interact with this table. Note that you must set the table name of this class to something different if you chose another table name before (e.g. @Adyen::Notification.set_table_name('my_table_name')@).
+<pre><code>rails g adyen:notification
+rake db:migrate</code></pre>
 
 h2. Receiving notifications via HTTP POST
 
