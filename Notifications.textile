@@ -63,15 +63,15 @@ class AdyenNotification < ActiveRecord::Base
         # User.find(shopper_reference.to_i).renew_premium!(1.month)
         time_of_premiumness = AMOUNTS.invert[(value * 100).to_i].months
         User.find(merchant_reference.to_i).renew_premium!(time_of_premiumness)
-        update_attribute(:processed, true)
+        update_column(:processed, true)
       when 'CANCEL_OR_REFUND'
         time_of_premiumness = AMOUNTS.invert[(original_notification.value * 100).to_i].months
         User.find(merchant_reference.to_i).cancel_premium!(time_of_premiumness)
-        update_attribute(:processed, true)
+        update_column(:processed, true)
       when 'RECURRING_CONTRACT'
         # Handle a new recurring contract
         # ...
-        update_attribute(:processed, true)
+        update_column(:processed, true)
       end
     end
   end
