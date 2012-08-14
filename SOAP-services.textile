@@ -1,1 +1,3 @@
 @Adyen::API@ implements the SOAP API Adyen offers.
+
+"Adyen::API documentation":http://rdoc.info/github/wvanbergen/adyen/Adyen/API
