@@ -2,14 +2,16 @@ Adyen sends notifications to your server to inform you about any activity on the
 
 It is advised to always store every (non-duplicate) notification  that you receive for accountability reasons. Because of this, the library provides an ActiveRecord based class to store them in the database.
 
-h2. Creating the notification model
+## Creating the notification model
 
 Generate the notification model and its migration with:
 
-<pre><code>rails g adyen:notification
-rake db:migrate</code></pre>
+```
+$ rails g adyen:notification
+$ rake db:migrate
+```
 
-h2. Receiving notifications via HTTP POST
+## Receiving notifications via HTTP POST
 
 In the Adyen merchant environment, you can provide an URL to which the notifications should be posted. Make sure that you choose HTTP POST as method instead of SOAP. For security reasons, it's best to choose an https-based url and use authentication credentials as well.
 
@@ -17,7 +19,7 @@ Adyen sends the notification details as POST parameters to your action. For more
 
 An example controller implementation:
 
-<pre><code>
+```ruby
 class AdyenController < ActionController::Base
   before_filter :authenticate
 
@@ -41,13 +43,12 @@ class AdyenController < ActionController::Base
     end
   end
 end
-</code>
-</pre>
+```
 
 And the corresponding AdyenNotification model : (you can retrieve the original notification in all the notifications associated to a 'AUTHORIZATION' notification)
 
-<pre>
-<code># app/models/AdyenNotification.rb
+```ruby
+# app/models/AdyenNotification.rb
 class AdyenNotification < ActiveRecord::Base
   belongs_to :user, :class_name => "User", :foreign_key => "merchant_reference"
   belongs_to :original_notification, :class_name => "AdyenNotification", :foreign_key => "original_reference", :primary_key => "psp_reference"
@@ -76,10 +77,11 @@ class AdyenNotification < ActiveRecord::Base
     end
   end
 end
-</code></pre>
+```
 
-To test that, you just have to test your model with cucumber :
-<pre><code>
+To test that, you just have to test your model with cucumber:
+
+```cucumber
 Feature: Notifications
   In order to be more accurate
   As an admin
@@ -93,14 +95,16 @@ Feature: Notifications
     Then "email@person.com" should be a premium member
     Given The application receive a valid cancel or refund request for user "email@person.com"
     Then "email@person.com" should not be a premium member
-</code></pre>
+```
 
 And in your adyen_steps.rb
-<pre><code>
+
+```ruby
 Given /^The application receive a valid subscription request for user "([^\"]*)"$/ do |email|
   sub_notif = Factory.create :subscription_notification, :user => User.find_by_email(email)
   sub_notif.handle!
 end
+
 
 Given /^The application receive a valid cancel or refund request for user "([^\"]*)"$/ do |email|
   u = User.find_by_email(email)
@@ -115,13 +119,15 @@ end
 Then /^"([^\"]*)" should not be a premium member$/ do |email|
   User.find_by_email(email).premium_member?.should be(false)
 end
-</code></pre>
+```
 
-And in your Factorygirl factories :
-<pre><code>
+And in your Factorygirl factories:
+
+```ruby
 Factory.define :user do |user|
-  user.first_name             "Kevin"
+  user.first_name "Kevin"
 end
+
 Factory.sequence :psp_reference do |n|
   "psp#{n}"
 end
@@ -153,6 +159,6 @@ Factory.define :cancel_or_refund_notification, :parent => :successful_adyen_noti
   notification.event_code             "CANCEL_OR_REFUND"
   notification.original_notification  {Factory{:subscription_notification}}
 end
-</code></pre>
+```
 
 The @Adyen::Notification@ model uses validations to check whether the notification is a duplicate. Duplicates can safely be ignored.
