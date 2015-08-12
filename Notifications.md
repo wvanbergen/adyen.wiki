@@ -15,7 +15,7 @@ $ rake db:migrate
 
 In the Adyen merchant environment, you can provide an URL to which the notifications should be posted. Make sure that you choose HTTP POST as method instead of SOAP. For security reasons, it's best to choose an https-based url and use authentication credentials as well.
 
-Adyen sends the notification details as POST parameters to your action. For more information about what information is being sent, please refer to the Adyen integration manual. You can store all this information from the request into a record with @Adyen::Notification::HttpPost.log(request)@. You can access all fields using snake_case notation instead of the camelCase notation Adyen uses, so @eventCode@ becomes <code>@notification.event_code</code>. After it has been stored, you can perform some action based on its contents. After the notification has been handled, you can set the @processed@ field to true.
+Adyen sends the notification details as POST parameters to your action. For more information about what information is being sent, please refer to the Adyen integration manual. You can store all this information from the request into a record with `Adyen::Notification::HttpPost.log(request)`. You can access all fields using snake_case notation instead of the camelCase notation Adyen uses, so `eventCode` becomes `@notification.event_code`. After it has been stored, you can perform some action based on its contents. After the notification has been handled, you can set the `processed` field to true.
 
 An example controller implementation:
 
@@ -161,4 +161,4 @@ Factory.define :cancel_or_refund_notification, :parent => :successful_adyen_noti
 end
 ```
 
-The @Adyen::Notification@ model uses validations to check whether the notification is a duplicate. Duplicates can safely be ignored.
+The `Adyen::Notification` model uses validations to check whether the notification is a duplicate. Duplicates can safely be ignored.
