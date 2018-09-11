@@ -34,7 +34,8 @@ class AdyenController < ActionController::Base
     # Always return that we have accepted the notification
     render :text => '[accepted]'
   end
-  protected 
+ 
+  private 
 
   # Enable HTTP basic authentication
   def authenticate
